@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>URL Shortener</h2>
+    <h4>Enter a long URL to get a shortened version:</h4>
+
+    <form method="POST" action="/shorten">
+        <input type="text" name="url" placeholder="Enter long URL..." required>
+        <button type="submit">Shorten URL</button>
+    </form>
+
+    {% if short_url %}
+        <div class="result">
+            <p>Short URL:</p>
+            <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
